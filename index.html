@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BacaJelas — Pembaca Aksesibel Bahasa Indonesia</title>
+<meta name="description" content="Alat baca aksesibel gratis: teks besar, kontras tinggi, sorot per kalimat, dengarkan suara, dan arti kata sulit. Berjalan offline, tanpa akun.">
+<style>
+  :root{--bg:#fdfcf7;--fg:#1a1a1a;--card:#fff;--accent:#0b5cad;--muted:#555;--hl:#fff3b0;--border:#d8d2c4}
+  body.contrast{--bg:#000;--fg:#fff;--card:#111;--accent:#ffd60a;--muted:#ddd;--hl:#5a4a00;--border:#666}
+  body.sepia{--bg:#f4ecd8;--fg:#3b2f1e;--card:#faf3e0;--accent:#8a5a00;--muted:#6b5b3e;--hl:#ffe9a8;--border:#d9c9a3}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Verdana,Tahoma,"Segoe UI",sans-serif;background:var(--bg);color:var(--fg);line-height:1.6}
+  header,main,footer{max-width:900px;margin:0 auto;padding:16px 20px}
+  h1{font-size:2rem;margin:.2em 0}
+  .tag{color:var(--muted);margin-top:0}
+  .card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:16px;margin:14px 0}
+  textarea{width:100%;min-height:130px;font:inherit;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--card);color:var(--fg)}
+  button{font:inherit;font-weight:700;padding:12px 18px;margin:4px 4px 4px 0;border-radius:10px;border:2px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;min-height:48px}
+  body.contrast button{color:#000}
+  button.ghost{background:transparent;color:var(--accent)}
+  button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:4px solid var(--accent);outline-offset:2px}
+  label{font-weight:700;display:block;margin-top:12px}
+  input[type=range]{width:100%;height:36px}
+  select{font:inherit;padding:10px;border-radius:8px;border:2px solid var(--border);background:var(--card);color:var(--fg)}
+  #reader{letter-spacing:.02em}
+  #reader .sent{border-radius:6px;padding:2px 4px}
+  #reader .sent.active{background:var(--hl);box-shadow:0 0 0 2px var(--accent)}
+  #reader .chunk{display:block;margin:.35em 0}
+  .stats{display:flex;flex-wrap:wrap;gap:10px}
+  .stat{border:2px solid var(--border);border-radius:10px;padding:8px 14px}
+  .stat b{font-size:1.3rem;display:block}
+  .hard{border-left:6px solid var(--accent);padding:6px 12px;margin:8px 0;background:var(--card)}
+  .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;background:var(--accent);color:#fff;padding:10px;z-index:9}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#readerCard">Lewati ke teks bacaan</a>
+<header>
+  <h1>📖 BacaJelas</h1>
+  <p class="tag">Pembaca aksesibel Bahasa Indonesia — untuk pembaca disleksia, low-vision, lansia, dan siapa pun yang lelah membaca teks resmi yang padat. Gratis, tanpa akun, berjalan offline. Teks Anda tidak pernah dikirim ke mana pun.</p>
+</header>
+<main>
+  <section class="card" aria-labelledby="inputH">
+    <h2 id="inputH">1. Tempel teks</h2>
+    <label for="input">Teks yang ingin dibaca (surat sekolah, pengumuman, materi pelajaran…)</label>
+    <textarea id="input" placeholder="Tempel teks di sini…"></textarea>
+    <div>
+      <button id="loadSample" class="ghost" type="button">Pakai contoh pengumuman</button>
+      <button id="render" type="button">Tampilkan dengan jelas</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="setH">
+    <h2 id="setH">2. Atur kenyamanan</h2>
+    <label for="theme">Tema warna</label>
+    <select id="theme">
+      <option value="">Terang lembut</option>
+      <option value="sepia">Sepia (hangat)</option>
+      <option value="contrast">Kontras tinggi (hitam–kuning)</option>
+    </select>
+    <label for="fontSize">Ukuran huruf: <span id="fontSizeVal">22</span>px</label>
+    <input id="fontSize" type="range" min="16" max="40" value="22" step="1">
+    <label for="lineHeight">Jarak antarbaris: <span id="lineHeightVal">1.9</span></label>
+    <input id="lineHeight" type="range" min="1.4" max="2.6" value="1.9" step="0.1">
+    <label for="letterSpacing">Jarak antarhuruf: <span id="letterSpacingVal">0.04</span>em</label>
+    <input id="letterSpacing" type="range" min="0" max="0.18" value="0.04" step="0.01">
+    <label><input id="chunkMode" type="checkbox" checked> Pecah kalimat panjang menjadi potongan pendek</label>
+  </section>
+
+  <section class="card" id="readerCard" aria-labelledby="readH">
+    <h2 id="readH">3. Baca / dengarkan</h2>
+    <div>
+      <button id="speak" type="button">🔊 Dengarkan</button>
+      <button id="pause" class="ghost" type="button">⏸ Jeda / lanjut</button>
+      <button id="stop" class="ghost" type="button">⏹ Berhenti</button>
+      <label for="rate" style="display:inline-block;margin-left:8px">Kecepatan suara</label>
+      <select id="rate"><option value="0.7">Pelan</option><option value="0.9" selected>Normal</option><option value="1.15">Cepat</option></select>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="reader" tabindex="0" aria-label="Teks bacaan"></div>
+  </section>
+
+  <section class="card" aria-labelledby="statH">
+    <h2 id="statH">Seberapa sulit teks ini?</h2>
+    <div class="stats" id="stats"></div>
+    <h3>Kata sulit &amp; artinya</h3>
+    <div id="hardWords"><p>Belum ada teks.</p></div>
+  </section>
+</main>
+<footer><p>BacaJelas — dibuat untuk Hack4Service: AccessHack &amp; ConstructEd 2026. AI assistance disclosed: kode ditulis dengan bantuan AI, diuji dengan tes otomatis.</p></footer>
+<script src="core.js"></script>
+<script>
+(function(){
+  "use strict";
+  var C = window.BacaJelasCore;
+  var $ = function(id){ return document.getElementById(id); };
+  var SAMPLE = "Berdasarkan hasil evaluasi dan analisis komprehensif terhadap implementasi kurikulum, sekolah akan memfasilitasi program pemberdayaan literasi yang signifikan bagi peserta didik, sehingga partisipasi orang tua dalam mendukung aksesibilitas pembelajaran yang berkelanjutan dapat ditingkatkan secara optimal. Sosialisasi kebijakan ini akan dilaksanakan pada hari Senin pukul 08.00 di aula sekolah, dan verifikasi kehadiran dilakukan melalui daftar hadir yang disediakan panitia. Orang tua diharapkan membawa fotokopi kartu keluarga untuk keperluan validasi data, karena distribusi bantuan nutrisi dan imunisasi anak akan diprioritaskan bagi keluarga yang datanya lengkap.";
+  var currentSentences = [], speaking = false;
+
+  function esc(s){ return s.replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+
+  function render(){
+    var text = $("input").value;
+    var a = C.analyze(text);
+    currentSentences = a.sentences;
+    var chunk = $("chunkMode").checked;
+    $("reader").innerHTML = a.sentences.map(function(s, i){
+      var inner = chunk ? C.chunkSentence(s).map(function(ch){ return '<span class="chunk">'+esc(ch)+'</span>'; }).join("") : esc(s);
+      return '<span class="sent" data-i="'+i+'">'+inner+'</span> ';
+    }).join("") || "<p>Tempel teks lalu tekan “Tampilkan dengan jelas”.</p>";
+    applyStyle();
+    $("stats").innerHTML =
+      '<div class="stat"><b>'+a.easeScore+'/100</b>skor kemudahan ('+a.level+')</div>'+
+      '<div class="stat"><b>'+a.wordCount+'</b>kata</div>'+
+      '<div class="stat"><b>'+a.avgWordsPerSentence+'</b>kata / kalimat</div>'+
+      '<div class="stat"><b>±'+a.readingMinutes+' mnt</b>waktu baca</div>';
+    $("hardWords").innerHTML = a.hardWords.length
+      ? a.hardWords.map(function(h){ return '<div class="hard"><b>'+esc(h.word)+'</b> — '+esc(h.meaning)+'</div>'; }).join("")
+      : "<p>Tidak ada kata sulit dari kamus kami. Bagus!</p>";
+    $("status").textContent = a.wordCount ? ("Siap: "+a.sentenceCount+" kalimat, tingkat "+a.level.toLowerCase()+".") : "";
+  }
+
+  function applyStyle(){
+    var r = $("reader");
+    r.style.fontSize = $("fontSize").value + "px";
+    r.style.lineHeight = $("lineHeight").value;
+    r.style.letterSpacing = $("letterSpacing").value + "em";
+    $("fontSizeVal").textContent = $("fontSize").value;
+    $("lineHeightVal").textContent = $("lineHeight").value;
+    $("letterSpacingVal").textContent = $("letterSpacing").value;
+  }
+
+  function highlight(i){
+    document.querySelectorAll("#reader .sent").forEach(function(el){
+      el.classList.toggle("active", Number(el.dataset.i) === i);
+    });
+    var el = document.querySelector('#reader .sent[data-i="'+i+'"]');
+    if (el) el.scrollIntoView({block:"center", behavior:"smooth"});
+  }
+
+  function speakFrom(i){
+    if (!("speechSynthesis" in window)) { $("status").textContent = "Peramban ini tidak mendukung suara. Coba Chrome/Edge/Safari terbaru."; return; }
+    if (i >= currentSentences.length) { speaking = false; highlight(-1); $("status").textContent = "Selesai dibacakan."; return; }
+    speaking = true; highlight(i);
+    var u = new SpeechSynthesisUtterance(currentSentences[i]);
+    u.lang = "id-ID"; u.rate = Number($("rate").value);
+    var voice = speechSynthesis.getVoices().find(function(v){ return v.lang && v.lang.toLowerCase().indexOf("id") === 0; });
+    if (voice) u.voice = voice;
+    u.onend = function(){ if (speaking) speakFrom(i + 1); };
+    u.onerror = function(){ if (speaking) speakFrom(i + 1); };
+    speechSynthesis.speak(u);
+  }
+
+  $("loadSample").addEventListener("click", function(){ $("input").value = SAMPLE; render(); });
+  $("render").addEventListener("click", render);
+  $("input").addEventListener("input", render);
+  ["fontSize","lineHeight","letterSpacing"].forEach(function(id){ $(id).addEventListener("input", applyStyle); });
+  $("chunkMode").addEventListener("change", render);
+  $("theme").addEventListener("change", function(){ document.body.className = $("theme").value; });
+  $("speak").addEventListener("click", function(){
+    if (!currentSentences.length) render();
+    speechSynthesis.cancel(); speakFrom(0);
+  });
+  $("pause").addEventListener("click", function(){
+    if (!("speechSynthesis" in window)) return;
+    if (speechSynthesis.paused) speechSynthesis.resume(); else speechSynthesis.pause();
+  });
+  $("stop").addEventListener("click", function(){
+    speaking = false;
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    highlight(-1); $("status").textContent = "Berhenti.";
+  });
+
+  $("input").value = SAMPLE;
+  render();
+})();
+</script>
+</body>
+</html>
