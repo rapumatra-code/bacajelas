@@ -1,28 +1,34 @@
-# BacaJelas — langkah Rama (minimal, ±5 menit, gabung sesi malam 9 Des)
+# BacaJelas — langkah Rama (mutakhir 10 Des 2026 03:29 WIB, ±10 menit)
 
 Dua kontes dari satu entri: Hack4Service AccessHack (US$20/10/5, deadline
-19 Des 2026 05.00 WIB) + ConstructEd 2026 (US$250/150/100, ±30 Des 2026 —
-tanggal persis diverifikasi Muse di halaman resmi sebelum submit).
-Teks copy-paste lengkap: `SUBMISSION.md` di folder ini. Tes 9/9 hijau
-(terverifikasi ulang 9 Des malam).
+**19 Des 2026 05.00 WIB**) + ConstructEd 2026 (US$250/150/100, ±30 Des 2026 —
+verifikasi tanggal persis di halaman Devpost sebelum submit).
+Teks copy-paste: `SUBMISSION.md`. Paket demo: `DEMO_PACKAGE.md`.
+Tes **10/10 hijau** (diverifikasi ulang 10 Des). Earnings: US$0.
 
-## Rama hanya:
-- [ ] Akun Devpost jadi (sekali untuk semua kontes malam ini).
-- [ ] Join Hack4Service: https://hack4service-neurohack.devpost.com
-      (klik Join hackathon; ConstructEd di-join Muse pandu setelah
-      halaman resminya terverifikasi — cari "ConstructEd" di Devpost).
-- [ ] Buat repo publik GitHub kosong bernama persis `bacajelas`
-      (tanpa README/.gitignore/license awal) di akun `rapumatra-code`,
-      perluas token fine-grained Muse ke repo itu bila diminta.
+## Sudah selesai (bukan tugas Rama lagi)
+- ✅ Akun Devpost Raknight jadi; sudah Join Hack4Service + ConstructEd.
+- ✅ Repo publik `rapumatra-code/bacajelas` live (private=false, diverifikasi
+  10 Des) berisi kode, tes, dan 3 screenshot di `screenshots/`.
 
-Kirim ke Muse (siap paste):
-```
-BacaJelas: Devpost siap, sudah join Hack4Service, repo bacajelas sudah dibuat.
-```
+## Rama hanya (berurutan)
+- [ ] (Opsional tapi disarankan, ±1 menit) Aktifkan GitHub Pages agar ada
+      project link live: buka github.com/rapumatra-code/bacajelas →
+      Settings → Pages → Source: "Deploy from a branch" → Branch: `main`,
+      folder `/ (root)` → Save. URL live (±1 menit kemudian):
+      https://rapumatra-code.github.io/bacajelas/
+      (Token Muse tidak punya izin Pages — dicoba 10 Des, 403 — jadi ini
+      memang harus klik Rama. Tanpa Pages pun submit tetap bisa memakai
+      link repo sebagai project link.)
+- [ ] Di Devpost Hack4Service: buat project "BacaJelas — Accessible
+      Indonesian Reader", paste teks dari `SUBMISSION.md`, upload 3
+      screenshot dari folder `screenshots/` repo, isi source link =
+      https://github.com/rapumatra-code/bacajelas dan project link =
+      URL Pages di atas (atau link repo bila Pages belum aktif).
+- [ ] Submit sebelum **19 Des 2026 05.00 WIB** (target 17 Des).
+- [ ] ConstructEd: cek tanggal persis di halaman Devpost-nya, lalu submit
+      aset yang sama sebelum deadline-nya.
 
-## Muse setelahnya (Rama tidak perlu apa-apa):
-- Push kode, aktifkan GitHub Pages (project link publik).
-- Ambil ≥3 screenshot dari situs live (syarat Hack4Service) — bukan tugas Rama.
-- Submit kedua kontes dengan teks `SUBMISSION.md`; video opsional dibuat Muse
-  bila perlu. Earnings saat ini US$0; organizer Hack4Service kecil,
-  kredibilitas payout belum terbukti — lotre murah, bukan kepastian.
+Tanpa interview/Q&A live. Catatan jujur: screenshot adalah render PIL dari
+data analisis asli core.js; boleh diganti screenshot HP sendiri bila mau.
+Penyelenggara Hack4Service kecil, payout belum terbukti — lotre murah.
