@@ -6,6 +6,10 @@ t("splitSentences basic", () => {
   assert.deepStrictEqual(C.splitSentences("Halo dunia. Apa kabar? Baik!"), ["Halo dunia.", "Apa kabar?", "Baik!"]);
 });
 t("splitSentences empty", () => assert.deepStrictEqual(C.splitSentences("  "), []));
+t("splitSentences keeps times and thousands intact", () => {
+  assert.deepStrictEqual(C.splitSentences("Rapat pukul 08.00 di aula. Bawa 1.000 rupiah."),
+    ["Rapat pukul 08.00 di aula.", "Bawa 1.000 rupiah."]);
+});
 t("wordsOf strips punctuation", () => assert.deepStrictEqual(C.wordsOf("Halo, dunia! 123"), ["halo", "dunia"]));
 t("syllables", () => { assert.strictEqual(C.syllables("baca"), 2); assert.strictEqual(C.syllables("sekolah"), 3); });
 t("analyze finds hard words with meanings", () => {
