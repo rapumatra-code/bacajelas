@@ -1,7 +1,7 @@
 # Paket submit BacaJelas — 2 kontes kecil (siap, tinggal langkah Rama)
 
 Dibangun 2026-12-09. Tes: `node tests/core.test.js` → 10/10.
-Earnings saat ini: **US$0** (belum ada yang tersubmit; butuh akun Devpost Rama).
+Earnings saat ini: **US$0** (belum tersubmit; Devpost Raknight sudah join kedua kontes, repo publik live — sisa langkah Rama di RAMA_STEPS.md, mutakhir 10 Des 2026).
 
 ## Target 1 — Hack4Service: AccessHack (Devpost)
 - URL: https://hack4service-neurohack.devpost.com/
@@ -23,15 +23,13 @@ Earnings saat ini: **US$0** (belum ada yang tersubmit; butuh akun Devpost Rama).
   write-up; repo GitHub publik + prototype link disarankan.
 - BacaJelas masuk tema educational technology / akses belajar.
 
-## Langkah Rama (sekali, ±10 menit, bisa digabung sesi registrasi malam)
-1. Buat akun Devpost (sudah direncanakan sesi malam 9 Des).
-2. Buat repo publik GitHub bernama `bacajelas`, perluas token fine-grained
-   Muse ke repo itu → Muse push + aktifkan GitHub Pages (project link publik).
-3. Screenshot ≥3× dari situs live = tugas Muse setelah Pages aktif
-   (bukan Rama): (a) halaman awal + contoh teks, (b) tema kontras tinggi +
-   huruf besar, (c) bagian skor + kata sulit.
-4. Submit di kedua Devpost = Muse dengan teks di bawah (copy-paste).
-   Detail langkah minimal Rama: `RAMA_STEPS.md`.
+## Langkah Rama (mutakhir 10 Des 2026 — detail di RAMA_STEPS.md)
+1. ✅ Devpost jadi + Join Hack4Service & ConstructEd; ✅ repo publik
+   rapumatra-code/bacajelas live dengan 3 screenshot.
+2. (Opsional ±1 menit) Aktifkan GitHub Pages (Settings → Pages → main /root)
+   untuk project link live; token Muse tidak punya izin Pages (403).
+3. Submit di Devpost dengan teks di bawah + 3 screenshot sebelum
+   19 Des 2026 05:00 WIB; ConstructEd aset sama, verifikasi tanggal persis.
 
 ## Teks Devpost (copy-paste)
 
