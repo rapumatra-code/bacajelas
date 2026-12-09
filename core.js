@@ -66,9 +66,11 @@
   function splitSentences(text) {
     var clean = String(text || "").replace(/\s+/g, " ").trim();
     if (!clean) return [];
+    // Protect times/numbers like "08.00" and "1.000" from being split.
+    clean = clean.replace(/(\d)\.(\d)/g, "$1\u0001$2");
     // Split on sentence enders, keep abbreviations like "Dr." / "No." intact-ish.
     var parts = clean.match(/[^.!?…]+[.!?…]+["')\]]*|[^.!?…]+$/g) || [];
-    return parts.map(function (s) { return s.trim(); }).filter(Boolean);
+    return parts.map(function (s) { return s.replace(/\u0001/g, ".").trim(); }).filter(Boolean);
   }
 
   function wordsOf(text) {
