@@ -1,6 +1,6 @@
 # Paket submit BacaJelas — 2 kontes kecil (siap, tinggal langkah Rama)
 
-Dibangun 2026-12-09. Tes: `node tests/core.test.js` → 9/9.
+Dibangun 2026-12-09. Tes: `node tests/core.test.js` → 10/10.
 Earnings saat ini: **US$0** (belum ada yang tersubmit; butuh akun Devpost Rama).
 
 ## Target 1 — Hack4Service: AccessHack (Devpost)
@@ -54,7 +54,7 @@ never leave the device.
 
 **How we built it:** Vanilla HTML/CSS/JS, zero dependencies. Pure-function core
 (sentence splitting, syllable estimation, readability scoring, clause
-chunking, glossary) shared between the page and a Node test suite (9/9 tests).
+chunking, glossary) shared between the page and a Node test suite (10/10 tests).
 Web Speech API for Indonesian TTS. Built with AI assistance, disclosed.
 
 **Challenges:** Indonesian has no standard readability formula, so we tuned an
